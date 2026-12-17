@@ -101,11 +101,8 @@ One line per message, terminated by `\n`.
 │   ├── gui_client.c    System 1: GTK3 client
 │   ├── shmchat.c       System 2: console client over shared memory
 │   └── gui.c           System 2: GTK3 client over shared memory
-├── docs/
-│   └── OS_Project_Documentation_CS319_Fall2026.pdf
-└── demo/
-    ├── system1_sockets.mp4
-    └── system2_shared_memory.mp4
+└── docs/
+    └── OS_Project_Documentation_CS319_Fall2026.pdf
 ```
 
 `docs/OS_Project_Documentation_CS319_Fall2026.pdf` is the 35-page report: the design of both systems, the protocol, the source listings, the test table and screenshots.
@@ -114,8 +111,9 @@ One line per message, terminated by `\n`.
 
 - `server.c`, `client.c` and `shmchat.c` compile with `gcc 11.4` and `-pthread`, no errors.
 - The socket system was run on one machine with the server and two console clients: both clients joined, a broadcast from one arrived at the other, a private message to a name that was not online was refused by the server with `[server] no user named ...`, and the join and leave notices arrived. The test used port 18080 because 8080 was taken on that machine; the sources here still use 8080.
-- The two GTK clients were not rebuilt for this upload, because the machine used had no GTK development headers. They were built and run on Ubuntu with `libgtk-3-dev` during the project, and the videos in `demo/` show both windows.
-- The shared-memory pair was not re-run for this upload. The video `demo/system2_shared_memory.mp4` shows two `shmchat` terminals and then the GTK window.
+- The two GTK clients were not rebuilt for this upload, because the machine used had no GTK development headers. They were built and run on Ubuntu with `libgtk-3-dev` during the project, and the demo clips recorded then show both windows.
+- The shared-memory pair was not re-run for this upload. The demo clip for it shows two `shmchat` terminals and then the GTK window.
+- The two demo clips (`system1_sockets.mp4` and `system2_shared_memory.mp4`) are part of the course submission and are not stored in this repository.
 - The socket system is meant to work across machines, but the check above was on a single machine. Behaviour over two hosts comes from the project's own runs, not from a test done here.
 
 ## Note on the two shared-memory programs
